@@ -1,47 +1,32 @@
 # Model calmtealrover:palletizer-102:palletizer
 
-Provide a description of the model and any relevant information.
+Packs boxes from the pick-station onto the pallet with a simulated arm and vacuum gripper.
 
 ## Configuration
-The following attribute template can be used to configure this model:
 
 ```json
-{
-"attribute_1": <float>,
-"attribute_2": <string>
-}
+{"columns": 2, "rows": 2, "layers": 2, "box_height_mm": 100}
 ```
 
-### Attributes
-
-The following attributes are available for this model:
-
-| Name          | Type   | Inclusion | Description                |
-|---------------|--------|-----------|----------------------------|
-| `attribute_1` | float  | Required  | Description of attribute 1 |
-| `attribute_2` | string | Optional  | Description of attribute 2 |
-
-### Example Configuration
-
-```json
-{
-  "attribute_1": 1.0,
-  "attribute_2": "foo"
-}
-```
+| Attribute | Type | Required | Description |
+|---|---|---|---|
+| columns | int | yes | boxes along the pallet x-axis, 1 or more |
+| rows | int | yes | boxes along the pallet y-axis, 1 or more |
+| layers | int | yes | layers high, 1 or more |
+| box_height_mm | float | yes | height of one box, above 0 |
 
 ## DoCommand
 
-If your model implements DoCommand, provide an example payload of each command that is supported and the arguments that can be used. If your model does not implement DoCommand, remove this section.
+| Verb | Does | Answers |
+|---|---|---|
+| status | reports resolved resources | {"resources": {...}, "boxes_packed": int} |
+| clear | empties the pallet and record | {"cleared": true} |
+| pick | picks the next box | {"picked": true} |
+| place | places a box in the next slot | {"slot": int} |
+| pack | packs the whole pattern from empty | {"placed": int} |
 
 ### Example DoCommand
 
 ```json
-{
-  "command_name": {
-    "arg1": "foo",
-    "arg2": 1
-  }
-}
+{"command": "pack"}
 ```
-
